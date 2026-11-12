@@ -1,0 +1,54 @@
+
+name: PlantEval-Full-ValSplit
+
+experiments:
+
+  -   name: Moummad
+      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad/lightning_logs/version_0/checkpoints/best-epoch=46.ckpt
+
+  -   name: Moummad-Leaf-Crops
+      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops/lightning_logs/version_0/checkpoints/best-epoch=49.ckpt
+
+  -   name: Moummad-Leaf-Crops-GisL-0.25
+      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-0.25/lightning_logs/version_0/checkpoints/best-epoch=41.ckpt
+
+  -   name: Moummad-Leaf-Crops-0.5
+      checkpoint_path:   outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-0.5/lightning_logs/version_0/checkpoints/best-epoch=44.ckpt
+
+  -   name: Moummad-Leaf-Crops-1.0
+      checkpoint_path:   outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-1.0/lightning_logs/version_0/checkpoints/best-epoch=43.ckpt
+
+inference:
+  batch_size: 16
+  num_workers: 10
+
+linear_probing:
+  lr: [0.001, 0.005]
+  wd: [0.0, 0.0001]
+  epochs: [4000]
+  batch_size: [32]
+  shots: [1,2,5,10]
+  queries: 15
+  validation_shots: 4
+  episodes: 120
+  episodes_in_parallel: 60
+  n_way: [5,10]
+
+
+simple_shot:
+  shots: [1,2,5,10]
+  queries: 15
+  episodes: 120
+  validation_shots: 4  #this is just so linear probe and simple_shot use the same episodes
+  n_way: [5,10]
+
+##Data
+data:
+    db_path: /home/paul-becker/raid0/SugarbeetVarieties
+    random_seed: 25
+    eval_every_nth_image: 1
+    mean_every_nth_image: 25
+    mode: eval_plant
+    train_regex: ^C[01]_P.*_S.*_L*                  #C0-C1
+    eval_support_regex: ^C3_P(1[4-8]|2[0-7]|29)_S0_L*   #C3, P14-P29 /P19 /P28, S0
+    eval_query_regex: ^C3_P(1[4-8]|2[0-7]|29)_S[^0]_L*  #C3, P14-P29 /P19 /P28, S1-S2

@@ -1,0 +1,83 @@
+experiment:
+    id: Pretrained-VitL-SigREG
+
+##Data
+data:
+    db_class: sugarbeet
+    db_path: /home/paul-becker/raid0/SugarbeetVarieties
+    mode: train
+    train_regex: ^C[01]_P.*_S.*_L*                  #C0-C1
+    eval_support_regex: ^C2_P(1[4-8]|2[0-7]|29)_S0_L*   #C3, P14-P29 /P19 /P28, S0
+    eval_query_regex: ^C2_P(1[4-8]|2[0-7]|29)_S[^0]_L*  #C3, P14-P29 /P19 /P28, S1-S2
+    crops:
+        use_leaf_crops: true
+        min_leaves_per_plant: 3
+        use_moummad_aug: false
+        use_dino_aug: true
+        use_roggiolani_aug: false
+        global_is_local_p: 0.25
+        global_crops_scale:
+        - 0.5
+        - 1.0
+        local_crops_number: 8
+        local_crops_scale:
+        - 0.05
+        - 0.32
+        global_crops_size: 224
+        local_crops_size: 96
+        vertical_flips: true
+        horizontal_flips: true
+        rgb_mean:
+        - 0.307
+        - 0.396
+        - 0.160
+        rgb_std:
+        - 0.134
+        - 0.159
+        - 0.118
+
+backbone:
+    name: "dinoV3"
+    lora:
+        r: 8
+        alpha: 32
+        dropout: 0.05
+        # Match leaf module names in the backbone to wrap (ViT: qkv/proj + MLP layers)
+        target_modules: [qkv,proj,fc1,fc2]
+        # If true, freezes *all* student backbone params except LoRA (and optional biases)
+        freeze_backbone: true
+        train_bias: "none"  # "none" | "all"
+    train: true
+    pretrained: true
+    checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+
+
+##Training
+train:
+    num_workers: 40
+    max_epoch: 20
+    batch_size: 2
+    val_check_interval: 1
+    lr: 0.001
+    lambda: 0.2
+    proj_dim: 64
+    embed_dim: 1024
+    accumulate_grad_batches: 1
+
+##Validation
+linear_probing:
+  lr: [0.005]
+  wd: [0.0]
+  epochs: [4000]
+  batch_size: [32]
+  shots: [2]
+  validation_shots: 4
+  episodes: 60
+  episodes_in_parallel: 60
+  save_best: 2
+  n_way: 5
+  queries: 10
+
+inference:
+    batch_size: 16
+    num_workers: 40
