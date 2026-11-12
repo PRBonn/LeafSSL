@@ -52,7 +52,7 @@ Robots that can monitor and manage fields have the potential to change agricultu
 
 ## Installation
 
-The project is developed and tested with PyTorch 2.11.0 and CUDA 13.x (cu13) support.
+The project is developed and tested with PyTorch 2.11.0 and CUDA 13.0.
 
 ### 1. Clone the repository
 
@@ -78,29 +78,38 @@ This installs the core training stack (Python, PyTorch, Lightning, TorchVision, 
 bash ./scripts/get_data.sh
 ```
 
-### 4. Download our checkpoints [Optional]
+### 4. Download our checkpoints
 
 ```bash
 bash ./scripts/get_weights.sh
 ```
 
-### 5. Request DINOv3 checkpoint [Optional]
+### 5. Request DINOv3 checkpoint
 
 Follow the instructions in the `dinov3` subfolder to obtain the pretrained DINOv3 checkpoint if you want to run the ViT-L pretrained experiments.
 
 ## Train
 
 ### ViT-S from scratch
+Before starting the training, update the following parameters in `LeafSSL/config/test/sigreg_from_scratch.yaml` to point to the correct local paths:
+- `db_path`: Path to the local dataset.
 
 ```bash
 python -m LeafSSL.train -c LeafSSL/config/sigreg_from_scratch.yaml
 ```
 
 ### ViT-L pretrained
-Edit the config file to point towards your local DinoV3 ViT-L checkpoint.
+Before starting the training, update the following parameters in `LeafSSL/config/test/sigreg_dinov3_lora.yaml` to point to the correct local paths:
+- `db_path`: Path to the local dataset.
+- `checkpoint_path`: Path to the pretrained DINOv3 checkpoint.
+
 ```bash
 python -m LeafSSL.train -c LeafSSL/config/sigreg_dinov3_lora.yaml 
 ```
+
+All our results were obtained using a batch size: 96, to reproduce our results, update the batch size in the respective training config files accordingly.
+`LeafSSL/config/test/sigreg_from_scratch.yaml`
+`LeafSSL/config/test/sigreg_dinov3_lora.yaml`
 
 ## Test
 
