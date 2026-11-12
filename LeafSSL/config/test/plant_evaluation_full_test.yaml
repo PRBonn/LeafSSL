@@ -13,6 +13,7 @@ experiments:
         target_modules: [qkv,proj,fc1,fc2]
         freeze_backbone: true
       train: false
+      pretrained: true
       checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
   - name: ViT-L-Moummad-Aug
@@ -26,6 +27,7 @@ experiments:
         target_modules: [qkv,proj,fc1,fc2]
         freeze_backbone: true
       train: false
+      pretrained: true
       checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
   - name: ViT-L-Dino-Aug
@@ -39,6 +41,7 @@ experiments:
         target_modules: [qkv,proj,fc1,fc2]
         freeze_backbone: true
       train: false
+      pretrained: true
       checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
   - name: ViT-L-Roggiolani-Aug
@@ -52,6 +55,7 @@ experiments:
         target_modules: [qkv,proj,fc1,fc2]
         freeze_backbone: true
       train: false
+      pretrained: true
       checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
   - name: DinoV3
@@ -60,6 +64,7 @@ experiments:
     backbone:
       name: "dinoV3"
       train: false
+      pretrained: true
       checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
 inference:
@@ -88,7 +93,7 @@ simple_shot:
 
 ##Data
 data:
-    db_path: /home/paul-becker/raid0/SugarbeetVarieties
+    db_path: path_to_dataset
     random_seed: 25
     eval_every_nth_image: 1
     mean_every_nth_image: 25

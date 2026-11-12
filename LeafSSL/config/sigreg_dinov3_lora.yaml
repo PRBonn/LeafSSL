@@ -4,7 +4,7 @@ experiment:
 ##Data
 data:
     db_class: sugarbeet
-    db_path: /home/paul-becker/raid0/SugarbeetVarieties
+    db_path: path_to_dataset
     mode: train
     train_regex: ^C[01]_P.*_S.*_L*                  #C0-C1
     eval_support_regex: ^C2_P(1[4-8]|2[0-7]|29)_S0_L*   #C3, P14-P29 /P19 /P28, S0

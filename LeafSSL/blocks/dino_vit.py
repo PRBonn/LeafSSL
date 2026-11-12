@@ -15,7 +15,6 @@ class DinoVit(nn.Module):
         super().__init__()
 
         self.cfg = cfg
-
         self.backbone = torch.hub.load(
             weights=self.cfg.get("checkpoint_path", None),
             repo_or_dir="dinov3",

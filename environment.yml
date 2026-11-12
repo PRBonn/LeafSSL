@@ -1,0 +1,29 @@
+name: leafssl
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+dependencies:
+  - python=3.12
+  - pip
+  - pytorch
+  - torchvision
+  - pytorch-lightning
+  - click
+  - pyyaml
+  - numpy
+  - scipy
+  - scikit-image
+  - scikit-learn
+  - matplotlib
+  - pillow
+  - opencv
+  - tqdm
+  - regex
+  - tensorboard
+  - timm
+  - torchmetrics
+  - pip:
+      - -e .
+      - -e ./dinov3
+      - -e ./lejepa

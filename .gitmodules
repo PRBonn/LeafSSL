@@ -1,3 +1,6 @@
 [submodule "dinov3"]
 	path = dinov3
 	url = https://github.com/facebookresearch/dinov3.git
+[submodule "lejepa"]
+	path = lejepa
+	url = https://github.com/galilai-group/lejepa.git

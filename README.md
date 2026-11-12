@@ -37,7 +37,7 @@ for Few-Shot Plant Variety Classification</h1>
 </p>
 
 <p align="center">
-  <img src="media/overview.jpg" alt="Overview" />
+  <img src="cover.png" alt="Overview" />
 </p>
 
 
@@ -52,19 +52,25 @@ Robots that can monitor and manage fields have the potential to change agricultu
 
 ## Installation
 
+The project is developed and tested with PyTorch 2.11.0 and CUDA 13.x (cu13) support.
+
 ### 1. Clone the repository
 
 ```bash
-git clone git@github.com:PRBonn/LeafSSL.git
+git clone --recurse-submodules https://github.com/PRBonn/LeafSSL.git
 cd LeafSSL
-git init submodule
 ```
 
-### 2. Create conda environment
+### 2. Create the conda environment
+
+From the repository root, create the environment declared in `environment.yml`:
 
 ```bash
-
+conda env create -f environment.yml
+conda activate leafssl
 ```
+
+This installs the core training stack (Python, PyTorch, Lightning, TorchVision, and the project-specific dependencies) and also installs the bundled `dinov3` package from the repository subdirectory.
 
 ### 3. Download Sugarbeet Variety Images
 
@@ -78,7 +84,9 @@ bash ./scripts/get_data.sh
 bash ./scripts/get_weights.sh
 ```
 
-### 5. Request DinoV3 checkpoint [Optional]
+### 5. Request DINOv3 checkpoint [Optional]
+
+Follow the instructions in the `dinov3` subfolder to obtain the pretrained DINOv3 checkpoint if you want to run the ViT-L pretrained experiments.
 
 ## Train
 
@@ -96,14 +104,14 @@ python -m LeafSSL.train -c LeafSSL/config/sigreg_dinov3_lora.yaml
 
 ## Test
 
-### Run Ablation on Val Set
-
-```bash
-python -m LeafSSL.test -c LeafSSL/config/test/plant_evaluation_full_val.yaml
-```
-
 ### Evaluate on Test Set
+Before running the evaluation, update the following parameters in `LeafSSL/config/test/plant_evaluation_full_test.yaml` to point to the correct local paths:
 
+- `db_path`: Path to the local dataset.
+- `checkpoint_path`: Path to the pretrained DINOv3 checkpoint.
+- `lora_checkpoint_path`: Path to our provided LoRA checkpoint.
+
+Once these paths have been configured, run the evaluation using:
 ```bash
 python -m LeafSSL.test -c LeafSSL/config/test/plant_evaluation_full_test.yaml
 ```
