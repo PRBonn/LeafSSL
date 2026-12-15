@@ -73,10 +73,20 @@ conda activate leafssl
 This installs the core training stack (Python, PyTorch, Lightning, TorchVision, and the project-specific dependencies) and also installs the bundled `dinov3` package from the repository subdirectory.
 
 ### 3. Download Sugarbeet Variety Images
-
+Make sure you have enough local storage, the data will take about 200gb.
 ```bash
 bash ./scripts/get_data.sh
 ```
+<details>
+<summary><strong>Folder Structure</strong></summary>
+The data is organized into directories according to the corresponding experimental plot and training split. Each directory contains two subdirectories: "imgs", which contains images of individual sugar beet plants, and "masks", which contains the corresponding leaf segmentation masks.
+
+For example, a file path might look like this: C0_P1_S0_L28/imgs/P0098369_11109.png, with its corresponding leaf segmentation mask located at C0_P1_S0_L28/masks/P0098369_11109.png.
+
+The directory name encodes the plots's position within the experimental field. Specifically, "C0" indicates column 0 and "P1" indicates row 1. Further "S0" indicates that the directory is part of the training split and "L28" indicates the label assigned to the variety planted in the given plot.
+
+The image filenames consist of two identifiers separated by an underscore. "P0098369" refers to the ID of the original, uncropped UAV image from which the individual plant image was extracted, while "11109" is the unique ID assigned to the individual plant. The combination of these two identifiers is unique for each image.
+</details>
 
 ### 4. Download our checkpoints
 

@@ -93,7 +93,7 @@ simple_shot:
 
 ##Data
 data:
-    db_path: path_to_dataset
+    db_path: SugarbeetVarieties
     random_seed: 25
     eval_every_nth_image: 1
     mean_every_nth_image: 25
