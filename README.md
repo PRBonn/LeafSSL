@@ -32,7 +32,7 @@ for Few-Shot Plant Variety Classification</h1>
 
   <h3 align="center">
     <a href="https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/becker2027wacv.pdf">Paper</a> |
-    <a href="#">Dataset</a>
+    <a href="https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/23a2c9dc-0ec4-4d77-a42e-bb121ac2758b">Dataset</a>
   </h3>
 </p>
 
@@ -73,7 +73,9 @@ conda activate leafssl
 This installs the core training stack (Python, PyTorch, Lightning, TorchVision, and the project-specific dependencies) and also installs the bundled `dinov3` package from the repository subdirectory.
 
 ### 3. Download Sugarbeet Variety Images
-Make sure you have enough local storage, the data will take about 200gb.
+
+The dataset is publicly available [here](https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/23a2c9dc-0ec4-4d77-a42e-bb121ac2758b).
+To download it you can use our script. Make sure you have enough local storage, the dataset contains about 200gb of images.
 ```bash
 bash ./scripts/get_data.sh
 ```
