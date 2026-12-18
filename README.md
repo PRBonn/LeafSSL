@@ -52,7 +52,7 @@ Robots that can monitor and manage fields have the potential to change agricultu
 
 ## Installation
 
-The project is developed and tested with PyTorch 2.11.0 and CUDA 13.0.
+The project is developed and tested on Ubuntu 24.04 with PyTorch 2.11.0 and CUDA 13.0.
 
 ### 1. Clone the repository
 
@@ -75,7 +75,7 @@ This installs the core training stack (Python, PyTorch, Lightning, TorchVision, 
 ### 3. Download Sugarbeet Variety Images
 
 The dataset is publicly available [here](https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/23a2c9dc-0ec4-4d77-a42e-bb121ac2758b).
-To download it you can use our script. Make sure you have enough local storage, the dataset contains about 200gb of images.
+To download it you can use our script. Make sure you have enough local storage, the dataset contains about 180gb of images and you will need close to 360gb of free space to unzip it.
 ```bash
 bash ./scripts/get_data.sh
 ```
@@ -136,6 +136,16 @@ Once these paths have been configured, run the evaluation using:
 ```bash
 python -m LeafSSL.test -c LeafSSL/config/test/plant_evaluation_full_test.yaml
 ```
+
+## Tensorboard
+
+Both training and testing scrips log their results using tensorboard. To see the logs you can use the following commands in a new terminal:
+
+```bash
+conda activate leafssl
+tensorboard --logdir LeafSSL/outputs/
+```
+
 
 ## Citation
 If this project is useful to your academic work, please cite:

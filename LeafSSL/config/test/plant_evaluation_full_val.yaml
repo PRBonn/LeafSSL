@@ -3,20 +3,70 @@ name: PlantEval-Full-ValSplit
 
 experiments:
 
-  -   name: Moummad
-      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad/lightning_logs/version_0/checkpoints/best-epoch=46.ckpt
+    - name: ViT-L-Moummad-Aug-Leaf-Crops-GisL-0.25
+      backbone:
+        name: "dinoV3"
+        lora:
+          lora_checkpoint_path: ckpts/vitl-moummad-aug-leaf-crops-gisl025-lora.ckpt
+          r: 8
+          alpha: 32
+          dropout: 0.05
+          target_modules: [qkv,proj,fc1,fc2]
+          freeze_backbone: true
+        train: false
+        pretrained: true
+        checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
-  -   name: Moummad-Leaf-Crops
-      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops/lightning_logs/version_0/checkpoints/best-epoch=49.ckpt
+    - name: ViT-L-Moummad-Aug
+      backbone:
+        name: "dinoV3"
+        lora:
+          lora_checkpoint_path: ckpts/vitl-moummad-aug-lora.ckpt
+          r: 8
+          alpha: 32
+          dropout: 0.05
+          target_modules: [qkv,proj,fc1,fc2]
+          freeze_backbone: true
+        train: false
+        pretrained: true
+        checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
-  -   name: Moummad-Leaf-Crops-GisL-0.25
-      checkpoint_path: outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-0.25/lightning_logs/version_0/checkpoints/best-epoch=41.ckpt
+    - name: ViT-L-Dino-Aug
+      backbone:
+        name: "dinoV3"
+        lora:
+          lora_checkpoint_path: ckpts/vitl-dino-aug-lora.ckpt
+          r: 8
+          alpha: 32
+          dropout: 0.05
+          target_modules: [qkv,proj,fc1,fc2]
+          freeze_backbone: true
+        train: false
+        pretrained: true
+        checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
-  -   name: Moummad-Leaf-Crops-0.5
-      checkpoint_path:   outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-0.5/lightning_logs/version_0/checkpoints/best-epoch=44.ckpt
+    - name: ViT-L-Roggiolani-Aug
+      backbone:
+        name: "dinoV3"
+        lora:
+          lora_checkpoint_path: ckpts/vitl-roggiolani-aug-lora.ckpt
+          r: 8
+          alpha: 32
+          dropout: 0.05
+          target_modules: [qkv,proj,fc1,fc2]
+          freeze_backbone: true
+        train: false
+        pretrained: true
+        checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
-  -   name: Moummad-Leaf-Crops-1.0
-      checkpoint_path:   outputs/sig_reg_from_scratch_ablation_50/Moummad-Leaf-Crops-GisL-1.0/lightning_logs/version_0/checkpoints/best-epoch=43.ckpt
+    - name: DinoV3
+      mean: [0.485, 0.456, 0.406]
+      std:  [0.229, 0.224, 0.225]
+      backbone:
+        name: "dinoV3"
+        train: false
+        pretrained: true
+        checkpoint_path: ckpts/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
 
 inference:
   batch_size: 16
@@ -44,7 +94,7 @@ simple_shot:
 
 ##Data
 data:
-    db_path: SugarbeetVarieties
+    db_path: ../SugarbeetVarieties
     random_seed: 25
     eval_every_nth_image: 1
     mean_every_nth_image: 25
